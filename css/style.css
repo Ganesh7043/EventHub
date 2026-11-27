@@ -106,7 +106,7 @@ img {
 
 /* ---------- Banner ---------- */
 .banner {
-    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    background: linear-gradient(rgba(13, 71, 161, 0.72), rgba(13, 71, 161, 0.72)), url("../images/banner.jpg") center 42% / cover no-repeat;
     color: #fff;
     text-align: center;
     padding: 80px 20px;

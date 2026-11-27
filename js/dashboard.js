@@ -1,4 +1,3 @@
-/* ========== Dashboard Functions ========== */
 function updateDashboard() {
     var totalEvents = events.length;
     var totalRegistrations = registrations.length;

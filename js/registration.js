@@ -1,14 +1,13 @@
-/* ========== Registrations Data ========== */
+
 var registrations = [];
 
-/* ========== Generate unique registration ID ========== */
+
 function generateRegistrationId() {
     var timestamp = new Date().getTime();
     var random = Math.floor(Math.random() * 10000);
     return "REG-" + timestamp + "-" + random;
 }
 
-/* ========== Populate event dropdown ========== */
 function populateEventDropdown() {
     var select = document.getElementById("selectedEvent");
     if (!select) return;
@@ -23,7 +22,6 @@ function populateEventDropdown() {
     }
 }
 
-/* ========== Validation helpers ========== */
 function setError(fieldId, message) {
     var errorEl = document.getElementById(fieldId + "-error");
     if (errorEl) {
@@ -148,7 +146,6 @@ function validateInterests() {
     return true;
 }
 
-/* ========== Show success message ========== */
 function showSuccessMessage(regId, participantName) {
     var successMsg = document.getElementById("success-message");
     var successText = document.getElementById("success-text");
@@ -172,7 +169,6 @@ function hideSuccessMessage() {
     document.getElementById("success-message").style.display = "none";
 }
 
-/* ========== Show registration detail (event info) ========== */
 function showRegistrationDetail(eventId) {
     for (var i = 0; i < events.length; i++) {
         if (events[i].id === parseInt(eventId)) {
@@ -185,7 +181,7 @@ function showRegistrationDetail(eventId) {
             content.innerHTML =
                 "<div class='detail-card'>" +
                 "<div class='detail-image'>" +
-                    "<img src='" + (event.image || "images/banner.svg") + "' alt='" + event.name + "' />" +
+                    "<img src='" + (event.image || "images/banner.jpg") + "' alt='" + event.name + "' />" +
                 "</div>" +
                 "<p><strong>Category:</strong> " + event.category + "</p>" +
                 "<p><strong>Date:</strong> " + formatDate(event.date) + "</p>" +
@@ -204,7 +200,6 @@ function hideRegistrationDetail() {
     document.getElementById("registration-detail").style.display = "none";
 }
 
-/* ========== Render registrations table ========== */
 function renderRegistrations() {
     var tbody = document.querySelector("#registrations-table tbody");
     var noReg = document.getElementById("no-registrations");
@@ -239,7 +234,6 @@ function renderRegistrations() {
     }
 }
 
-/* ========== View registration detail ========== */
 function viewRegistrationDetail(index) {
     var reg = registrations[index];
     if (!reg) return;
@@ -255,7 +249,7 @@ function viewRegistrationDetail(index) {
             content.innerHTML =
                 "<div class='detail-card'>" +
                 "<div class='detail-image'>" +
-                    "<img src='" + (event.image || "images/banner.svg") + "' alt='" + event.name + "' />" +
+                    "<img src='" + (event.image || "images/banner.jpg") + "' alt='" + event.name + "' />" +
                 "</div>" +
                 "<p><strong>Registration ID:</strong> " + reg.regId + "</p>" +
                 "<p><strong>Name:</strong> " + reg.name + "</p>" +
@@ -279,7 +273,6 @@ function viewRegistrationDetail(index) {
     }
 }
 
-/* ========== Cancel registration ========== */
 function cancelRegistration(regId) {
     if (!confirm("Are you sure you want to cancel this registration?")) {
         return;
@@ -295,7 +288,6 @@ function cancelRegistration(regId) {
     }
 }
 
-/* ========== Form submission handler ========== */
 function handleFormSubmit(event) {
     event.preventDefault();
     clearAllErrors();
@@ -357,7 +349,6 @@ function handleFormSubmit(event) {
     updateDashboard();
 }
 
-/* ========== Init registration page on load ========== */
 function initRegistrationPage() {
     if (document.getElementById("registration-form")) {
         document.getElementById("registration-form").addEventListener("submit", handleFormSubmit);
