@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <h1>EventHub</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="registrations.html" class="active">Register</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-wrapper">
+        <section id="registration-section" class="registration-section">
+            <div class="form-container">
+                <h2>Register for an Event</h2>
+                <form id="registration-form" novalidate>
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" />
+                        <span class="error-msg" id="fullName-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="your@email.edu" />
+                        <span class="error-msg" id="email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number <span class="required">*</span></label>
+                        <input type="tel" id="mobile" name="mobile" placeholder="Enter 10-digit mobile number" />
+                        <span class="error-msg" id="mobile-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Male" /> Male
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Female" /> Female
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Other" /> Other
+                            </label>
+                        </div>
+                        <span class="error-msg" id="gender-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department <span class="required">*</span></label>
+                        <select id="department" name="department">
+                            <option value="">-- Select Department --</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics Engineering">Electronics Engineering</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Business Administration">Business Administration</option>
+                            <option value="Arts & Humanities">Arts & Humanities</option>
+                        </select>
+                        <span class="error-msg" id="department-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="yearOfStudy">Year of Study <span class="required">*</span></label>
+                        <select id="yearOfStudy" name="yearOfStudy">
+                            <option value="">-- Select Year --</option>
+                            <option value="1">Year 1</option>
+                            <option value="2">Year 2</option>
+                            <option value="3">Year 3</option>
+                            <option value="4">Year 4</option>
+                            <option value="5">Year 5</option>
+                        </select>
+                        <span class="error-msg" id="yearOfStudy-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="selectedEvent">Selected Event <span class="required">*</span></label>
+                        <select id="selectedEvent" name="selectedEvent">
+                            <option value="">-- Select Event --</option>
+                        </select>
+                        <span class="error-msg" id="selectedEvent-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Areas of Interest <span class="required">*</span></label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="Programming" /> Programming
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="Web Development" /> Web Development
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="Data Science" /> Data Science
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="Mobile Apps" /> Mobile Apps
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="AI & ML" /> AI & ML
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="Cybersecurity" /> Cybersecurity
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="Design" /> Design
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="interests" value="Research" /> Research
+                            </label>
+                        </div>
+                        <span class="error-msg" id="interests-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Additional Comments</label>
+                        <textarea id="comments" name="comments" rows="4" placeholder="Any additional comments..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Register Now</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="my-registrations" class="registrations-section">
+            <h2>My Registrations</h2>
+            <div class="table-container">
+                <table id="registrations-table">
+                    <thead>
+                        <tr>
+                            <th>Registration ID</th>
+                            <th>Participant Name</th>
+                            <th>Email Address</th>
+                            <th>Selected Event</th>
+                            <th>Registration Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Registrations injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="no-registrations" class="no-events" style="display:none;">
+                <p>You have not registered for any events yet.</p>
+            </div>
+        </section>
+
+        <section id="registration-detail" class="registration-detail-section" style="display:none;">
+            <div class="detail-container">
+                <h2 id="detail-title">Event Details</h2>
+                <div id="detail-content"></div>
+                <button class="btn" id="close-detail">Close</button>
+            </div>
+        </section>
+
+        <section id="success-message" class="success-message" style="display:none;">
+            <div class="success-container">
+                <h3>Registration Successful!</h3>
+                <p id="success-text"></p>
+                <div id="success-details"></div>
+                <button class="btn" id="close-success">Close</button>
+            </div>
+        </section>
+    </div>
+
+    <section id="contact" class="contact-section">
+        <h2>Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>EventHub Team</h3>
+                <p>Email: contact@eventhub.edu</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>Address: Event Management Office, Main Campus</p>
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Twitter">X</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="LinkedIn">LI</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 EventHub. All rights reserved.</p>
+    </footer>
+
+    <script src="js/events.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/registration.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

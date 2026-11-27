@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+  <rect width="400" height="240" fill="#1a73e8"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="400" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="400" height="240" fill="url(#g)" opacity="0.15"/>
+  <text x="200" y="105" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">Workshop</text>
+  <text x="200" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#ffffff" opacity="0.9" text-anchor="middle">EventHub</text>
+</svg>
